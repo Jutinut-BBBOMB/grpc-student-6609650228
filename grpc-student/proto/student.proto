@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+package student;
+
+option go_package = "./studentpb";
+
+service StudentService {
+  rpc GetStudent (StudentRequest) returns (StudentResponse);
+  rpc ListStudents (Empty) returns (StudentListResponse); // Task 1
+}
+
+message StudentRequest {
+  int32 id = 1;
+}
+
+message StudentResponse {
+  int32 id = 1;
+  string name = 2;
+  string major = 3;
+  string email = 4;
+  string phone = 5;
+}
+
+// Task 1
+message Empty {}
+
+message StudentListResponse {
+  repeated StudentResponse student = 1;
+}
